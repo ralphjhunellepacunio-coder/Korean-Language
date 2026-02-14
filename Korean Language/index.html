@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국어 배우기 | Learn Korean</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E0304E;
+    --blue: #1A3A6B;
+    --gold: #F5C842;
+    --cream: #FFF8F0;
+    --dark: #0D0D0D;
+    --mid: #1E1E2E;
+    --card: #252540;
+    --text: #E8E8FF;
+    --green: #2ECC71;
+    --orange: #FF6B35;
+    --purple: #9B59B6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'Space Mono', monospace; min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(224,48,78,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 60% at 80% 80%, rgba(26,58,107,0.10) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.93); backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--red);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .logo-title { display: flex; align-items: center; gap: 10px; }
+  .taegeuk {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: conic-gradient(var(--red) 0deg 90deg, white 90deg 270deg, var(--blue) 270deg 360deg);
+    border: 3px solid var(--gold); animation: spin-slow 8s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .site-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 3px; color: var(--gold); }
+  .site-sub { font-size: 9px; color: rgba(255,255,255,0.4); }
+  nav { display: flex; gap: 5px; flex-wrap: wrap; }
+  nav button {
+    background: transparent; border: 1px solid rgba(255,255,255,0.15); color: var(--text);
+    padding: 5px 10px; border-radius: 4px; cursor: pointer;
+    font-family: 'Space Mono', monospace; font-size: 10px; transition: all 0.2s; white-space: nowrap;
+  }
+  nav button:hover, nav button.active { background: var(--red); border-color: var(--red); color: white; }
+  .section { display: none; position: relative; z-index: 1; }
+  .section.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .container { max-width: 1020px; margin: 0 auto; padding: 32px 18px; }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 4px; color: var(--gold); margin-bottom: 5px; }
+  .section-desc { color: rgba(255,255,255,0.4); font-size: 11px; margin-bottom: 26px; }
+
+  /* HOME */
+  .hero { text-align: center; padding: 46px 20px 28px; }
+  .hero-korean { font-family: 'Noto Sans KR', sans-serif; font-size: 68px; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 5px; text-shadow: 0 0 60px rgba(224,48,78,0.3); }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 44px; letter-spacing: 6px; color: var(--gold); }
+  .hero-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin: 10px 0 32px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .feature-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;
+    padding: 22px 14px; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card:hover { transform: translateY(-5px); border-color: var(--red); box-shadow: 0 16px 32px rgba(224,48,78,0.16); }
+  .feature-icon { font-size: 38px; margin-bottom: 9px; }
+  .feature-name { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 2px; color: var(--gold); }
+  .feature-desc { font-size: 10px; color: rgba(255,255,255,0.32); margin-top: 4px; }
+
+  /* HANGUL */
+  .tabs { display: flex; gap: 7px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn { background: var(--card); border: 1px solid rgba(255,255,255,0.09); color: rgba(255,255,255,0.45); padding: 6px 16px; border-radius: 6px; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 10px; transition: all 0.2s; }
+  .tab-btn.active { background: var(--red); border-color: var(--red); color: white; }
+  .hangul-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 9px; }
+  .hangul-card { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 9px; padding: 12px 9px; text-align: center; cursor: pointer; transition: all 0.22s; }
+  .hangul-card:hover { border-color: var(--gold); transform: scale(1.05); }
+  .hangul-char { font-family: 'Noto Sans KR', sans-serif; font-size: 32px; font-weight: 700; color: var(--cream); line-height: 1; }
+  .hangul-roman { font-size: 11px; color: var(--gold); margin-top: 4px; }
+  .hangul-name { font-size: 9px; color: rgba(255,255,255,0.28); margin-top: 2px; }
+  .play-btn { margin-top: 6px; background: rgba(224,48,78,0.1); border: 1px solid var(--red); color: var(--red); padding: 2px 9px; border-radius: 20px; cursor: pointer; font-size: 10px; transition: all 0.2s; }
+  .play-btn:hover { background: var(--red); color: white; }
+  .phrase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .phrase-card { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 9px; padding: 16px; cursor: pointer; transition: all 0.22s; }
+  .phrase-card:hover { border-color: var(--blue); }
+  .phrase-korean { font-family: 'Noto Sans KR', sans-serif; font-size: 22px; font-weight: 700; color: var(--cream); }
+  .phrase-roman { font-size: 11px; color: var(--gold); margin-top: 4px; }
+  .phrase-english { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+
+  /* ===== VOCAB LEVELS ===== */
+  .level-selector { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .level-btn {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--card); border: 2px solid rgba(255,255,255,0.09);
+    color: rgba(255,255,255,0.5); padding: 9px 16px; border-radius: 8px;
+    cursor: pointer; font-family: 'Space Mono', monospace; font-size: 11px;
+    transition: all 0.22s; position: relative;
+  }
+  .lv-badge { font-family: 'Bebas Neue', sans-serif; font-size: 17px; }
+  .level-btn:hover { border-color: rgba(255,255,255,0.25); }
+  .level-btn.lv1.active { background: rgba(46,204,113,0.14); border-color: var(--green); color: var(--green); }
+  .level-btn.lv2.active { background: rgba(245,200,66,0.11); border-color: var(--gold); color: var(--gold); }
+  .level-btn.lv3.active { background: rgba(255,107,53,0.12); border-color: var(--orange); color: var(--orange); }
+  .level-btn.lv4.active { background: rgba(224,48,78,0.12); border-color: var(--red); color: var(--red); }
+  .level-btn.lv5.active { background: rgba(155,89,182,0.14); border-color: var(--purple); color: var(--purple); }
+  .lv-tag { position: absolute; top: -7px; right: -7px; background: var(--mid); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 8px; padding: 1px 5px; color: rgba(255,255,255,0.35); }
+  .level-progress-bar { height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; margin-bottom: 22px; overflow: hidden; }
+  .level-progress-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+  .level-progress-fill.lv1 { background: var(--green); }
+  .level-progress-fill.lv2 { background: var(--gold); }
+  .level-progress-fill.lv3 { background: var(--orange); }
+  .level-progress-fill.lv4 { background: var(--red); }
+  .level-progress-fill.lv5 { background: var(--purple); }
+  .level-header-box {
+    background: var(--card); border-radius: 12px; padding: 16px 22px;
+    margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .lh-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; }
+  .lh-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; }
+  .lh-desc { font-size: 11px; color: rgba(255,255,255,0.38); margin-top: 3px; }
+  .lh-count { margin-left: auto; text-align: right; font-size: 11px; color: rgba(255,255,255,0.3); }
+  .lh-count span { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--gold); display: block; }
+  .vocab-cat-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.3); margin-bottom: 10px; margin-top: 22px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .vocab-cat-title::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 9px; }
+  .vocab-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+    padding: 13px 11px; text-align: center; cursor: pointer; transition: all 0.22s; position: relative; overflow: hidden;
+  }
+  .vocab-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .vocab-card.lv1::before { background: var(--green); }
+  .vocab-card.lv2::before { background: var(--gold); }
+  .vocab-card.lv3::before { background: var(--orange); }
+  .vocab-card.lv4::before { background: var(--red); }
+  .vocab-card.lv5::before { background: var(--purple); }
+  .vocab-card:hover { transform: translateY(-4px); box-shadow: 0 9px 22px rgba(0,0,0,0.4); border-color: rgba(255,255,255,0.14); }
+  .vocab-ko { font-family: 'Noto Sans KR', sans-serif; font-size: 26px; font-weight: 700; color: var(--cream); line-height: 1.1; }
+  .vocab-ro { font-size: 10px; color: var(--gold); margin-top: 4px; }
+  .vocab-en { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .vocab-play { margin-top: 7px; background: transparent; border: 1px solid rgba(255,255,255,0.09); color: rgba(255,255,255,0.35); padding: 2px 9px; border-radius: 20px; cursor: pointer; font-size: 9px; transition: all 0.2s; }
+  .vocab-play:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* QUIZ */
+  .quiz-box { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 32px; max-width: 620px; margin: 0 auto; text-align: center; }
+  .quiz-type-selector { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
+  .qtype-btn { background: var(--mid); border: 2px solid rgba(255,255,255,0.09); color: rgba(255,255,255,0.5); padding: 8px 18px; border-radius: 8px; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 10px; transition: all 0.2s; }
+  .qtype-btn.active { background: var(--blue); border-color: var(--gold); color: var(--gold); }
+  .score-bar { display: flex; justify-content: space-between; margin-bottom: 22px; font-size: 11px; color: rgba(255,255,255,0.4); }
+  .score-val { color: var(--gold); font-weight: 700; font-size: 14px; }
+  .progress-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-bottom: 26px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--red); transition: width 0.4s ease; border-radius: 2px; }
+  .question-korean { font-family: 'Noto Sans KR', sans-serif; font-size: 60px; font-weight: 900; color: var(--cream); margin-bottom: 5px; }
+  .question-hint { font-size: 11px; color: rgba(255,255,255,0.28); margin-bottom: 26px; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+  .option-btn { background: var(--mid); border: 2px solid rgba(255,255,255,0.09); color: var(--text); padding: 14px 12px; border-radius: 10px; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 12px; transition: all 0.2s; }
+  .option-btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(245,200,66,0.07); }
+  .option-btn.correct { background: rgba(46,204,113,0.17); border-color: var(--green); color: var(--green); }
+  .option-btn.wrong { background: rgba(224,48,78,0.17); border-color: var(--red); color: var(--red); }
+  .option-btn:disabled { cursor: default; }
+  .feedback-msg { font-size: 13px; font-weight: 700; height: 20px; margin-bottom: 8px; }
+  .feedback-msg.correct { color: var(--green); }
+  .feedback-msg.wrong { color: var(--red); }
+  .next-btn { background: var(--red); border: none; color: white; padding: 10px 28px; border-radius: 8px; cursor: pointer; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; transition: all 0.2s; display: none; }
+  .next-btn:hover { background: #c0273f; }
+  .quiz-complete { display: none; padding: 14px; }
+  .final-score { font-family: 'Bebas Neue', sans-serif; font-size: 68px; color: var(--gold); line-height: 1; }
+  .restart-btn { background: var(--blue); border: 2px solid var(--gold); color: var(--gold); padding: 10px 28px; border-radius: 8px; cursor: pointer; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; margin-top: 18px; transition: all 0.2s; }
+  .restart-btn:hover { background: var(--gold); color: var(--blue); }
+
+  /* GAME */
+  .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 9px; }
+  .game-stat { background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 8px 16px; text-align: center; }
+  .game-stat-label { font-size: 8px; color: rgba(255,255,255,0.3); letter-spacing: 2px; }
+  .game-stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold); }
+  .start-game-btn { background: var(--red); border: none; color: white; padding: 10px 24px; border-radius: 8px; cursor: pointer; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; transition: all 0.2s; }
+  .start-game-btn:hover { background: #c0273f; }
+  .memory-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 660px; margin: 0 auto; }
+  @media(max-width:540px){ .memory-grid { grid-template-columns: repeat(4,1fr); } }
+  .mem-card { aspect-ratio: 1; perspective: 600px; cursor: pointer; }
+  .mem-card-inner { width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.45s;border-radius:8px; }
+  .mem-card.flipped .mem-card-inner,.mem-card.matched .mem-card-inner { transform: rotateY(180deg); }
+  .mem-card.matched .mem-card-back { background: rgba(46,204,113,0.16); border-color: var(--green); }
+  .mem-card-front,.mem-card-back { position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid rgba(255,255,255,0.09); }
+  .mem-card-front { background:var(--card);font-size:24px;color:var(--red); }
+  .mem-card-back { background:var(--mid);border-color:var(--blue);transform:rotateY(180deg);padding:4px; }
+  .mem-korean { font-family:'Noto Sans KR',sans-serif;font-size:19px;font-weight:700;color:var(--cream); }
+  .game-win-msg { display:none;text-align:center;padding:32px;background:var(--card);border-radius:16px;border:2px solid var(--green);margin-top:18px; }
+  .game-win-msg.show { display:block;animation:fadeIn 0.5s ease; }
+
+  /* LOGO ID */
+  .logo-game-box { max-width: 660px; margin: 0 auto; }
+  .logo-display { background:var(--card);border:2px solid rgba(255,255,255,0.07);border-radius:16px;padding:32px;text-align:center;margin-bottom:18px; }
+  .logo-emoji { font-size:72px;margin-bottom:12px;display:block; }
+  .logo-hint { font-size:11px;color:rgba(255,255,255,0.32);margin-bottom:6px; }
+  .logo-category { display:inline-block;background:rgba(26,58,107,0.32);border:1px solid var(--blue);color:rgba(255,255,255,0.5);padding:3px 11px;border-radius:20px;font-size:10px;margin-bottom:16px; }
+  .logo-question { font-family:'Noto Sans KR',sans-serif;font-size:15px;color:rgba(255,255,255,0.45);margin-bottom:2px; }
+  .logo-english-q { font-size:19px;font-weight:700;color:var(--cream); }
+  .logo-options { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
+  .logo-option { background:var(--mid);border:2px solid rgba(255,255,255,0.09);border-radius:10px;padding:13px;cursor:pointer;transition:all 0.2s;text-align:center; }
+  .logo-option:hover { border-color:var(--gold);background:rgba(245,200,66,0.05); }
+  .logo-option .ko { font-family:'Noto Sans KR',sans-serif;font-size:24px;font-weight:700;color:var(--cream); }
+  .logo-option .ro { font-size:10px;color:var(--gold);margin-top:2px; }
+  .logo-option.correct { border-color:var(--green);background:rgba(46,204,113,0.12); }
+  .logo-option.wrong { border-color:var(--red);background:rgba(224,48,78,0.12); }
+  .logo-score-row { display:flex;justify-content:space-between;margin-bottom:16px;gap:7px; }
+  .logo-stat { background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:9px 16px;text-align:center;flex:1; }
+  .logo-stat-label { font-size:8px;color:rgba(255,255,255,0.28);letter-spacing:2px; }
+  .logo-stat-num { font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold); }
+  .logo-feedback { text-align:center;font-size:12px;font-weight:700;height:18px;margin:9px 0; }
+  .next-logo-btn { width:100%;background:var(--blue);border:2px solid var(--gold);color:var(--gold);padding:11px;border-radius:10px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:3px;margin-top:9px;transition:all 0.2s;display:none; }
+  .next-logo-btn:hover { background:var(--gold);color:var(--blue); }
+
+  .toast { position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--card);border:2px solid var(--gold);color:var(--gold);padding:9px 22px;border-radius:40px;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;z-index:999;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  footer { text-align:center;padding:32px 18px;color:rgba(255,255,255,0.16);font-size:10px;border-top:1px solid rgba(255,255,255,0.04);margin-top:44px; }
+  .footer-ko { font-family:'Noto Sans KR',sans-serif;font-size:16px;color:rgba(224,48,78,0.3);margin-bottom:5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-title">
+    <div class="taegeuk"></div>
+    <div><div class="site-title">한국어 배우기</div><div class="site-sub">LEARN KOREAN INTERACTIVE</div></div>
+  </div>
+  <nav>
+    <button class="active" onclick="showSection('home')">🏠 HOME</button>
+    <button onclick="showSection('learn')">📖 HANGUL</button>
+    <button onclick="showSection('vocab')">📚 VOCAB</button>
+    <button onclick="showSection('quiz')">❓ QUIZ</button>
+    <button onclick="showSection('game')">🎮 GAME</button>
+    <button onclick="showSection('logos')">🔍 LOGO ID</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-korean">한국어</div>
+    <div class="hero-title">LEARN KOREAN</div>
+    <div class="hero-sub">Master Hangul · Build Vocabulary · Play to Learn</div>
+  </div>
+  <div class="container">
+    <div class="feature-grid">
+      <div class="feature-card" onclick="showSection('learn')"><div class="feature-icon">📖</div><div class="feature-name">HANGUL</div><div class="feature-desc">Alphabet & pronunciation guide</div></div>
+      <div class="feature-card" onclick="showSection('vocab')"><div class="feature-icon">📚</div><div class="feature-name">VOCAB</div><div class="feature-desc">5 levels — school, daily life & more</div></div>
+      <div class="feature-card" onclick="showSection('quiz')"><div class="feature-icon">❓</div><div class="feature-name">QUIZ</div><div class="feature-desc">Multiple choice challenges</div></div>
+      <div class="feature-card" onclick="showSection('game')"><div class="feature-icon">🎮</div><div class="feature-name">MEMORY</div><div class="feature-desc">Match Korean words to English</div></div>
+      <div class="feature-card" onclick="showSection('logos')"><div class="feature-icon">🔍</div><div class="feature-name">LOGO ID</div><div class="feature-desc">Identify brands & items in Korean</div></div>
+    </div>
+    <div style="text-align:center;margin-top:36px;padding:26px;background:var(--card);border-radius:14px;border:1px solid rgba(255,255,255,0.05);">
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:12px;letter-spacing:2px;">WORD OF THE DAY · 오늘의 단어</div>
+      <div id="wotd-ko" style="font-family:'Noto Sans KR',sans-serif;font-size:50px;font-weight:900;color:var(--cream);"></div>
+      <div id="wotd-ro" style="font-size:14px;color:var(--gold);margin-top:6px;"></div>
+      <div id="wotd-en" style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HANGUL -->
+<div id="learn" class="section">
+  <div class="container">
+    <h2>HANGUL 한글</h2>
+    <div class="section-desc">The Korean alphabet. Click any card to hear the pronunciation!</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('vowels',this)">VOWELS 모음</button>
+      <button class="tab-btn" onclick="showTab('consonants',this)">CONSONANTS 자음</button>
+      <button class="tab-btn" onclick="showTab('phrases',this)">PHRASES 표현</button>
+      <button class="tab-btn" onclick="showTab('numbers',this)">NUMBERS 숫자</button>
+    </div>
+    <div id="tab-vowels" class="hangul-grid"></div>
+    <div id="tab-consonants" class="hangul-grid" style="display:none"></div>
+    <div id="tab-phrases" class="phrase-grid" style="display:none"></div>
+    <div id="tab-numbers" class="hangul-grid" style="display:none"></div>
+  </div>
+</div>
+
+<!-- VOCAB LEVELS -->
+<div id="vocab" class="section">
+  <div class="container">
+    <h2>VOCABULARY 어휘</h2>
+    <div class="section-desc">Click any word to hear it spoken in Korean. Work through all 5 levels!</div>
+    <div class="level-selector">
+      <button class="level-btn lv1 active" onclick="showLevel(1,this)"><span class="lv-badge">LV1</span> BEGINNER<span class="lv-tag">🌱 Easy</span></button>
+      <button class="level-btn lv2" onclick="showLevel(2,this)"><span class="lv-badge">LV2</span> SCHOOL<span class="lv-tag">🏫 Class</span></button>
+      <button class="level-btn lv3" onclick="showLevel(3,this)"><span class="lv-badge">LV3</span> DAILY LIFE<span class="lv-tag">🏠 Life</span></button>
+      <button class="level-btn lv4" onclick="showLevel(4,this)"><span class="lv-badge">LV4</span> ADVANCED<span class="lv-tag">📖 Hard</span></button>
+      <button class="level-btn lv5" onclick="showLevel(5,this)"><span class="lv-badge">LV5</span> MASTER<span class="lv-tag">🔥 Expert</span></button>
+    </div>
+    <div class="level-progress-bar"><div class="level-progress-fill lv1" id="vocab-prog" style="width:20%"></div></div>
+    <div id="level-hdr" class="level-header-box"></div>
+    <div id="vocab-content"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="container">
+    <h2>QUIZ 퀴즈</h2>
+    <div class="section-desc">10 questions per round — choose a category and test yourself!</div>
+    <div class="quiz-box">
+      <div class="quiz-type-selector">
+        <button class="qtype-btn active" onclick="setQType('ko2en',this)">KO→ENG</button>
+        <button class="qtype-btn" onclick="setQType('en2ko',this)">ENG→KO</button>
+        <button class="qtype-btn" onclick="setQType('phrases',this)">PHRASES</button>
+        <button class="qtype-btn" onclick="setQType('school',this)">SCHOOL</button>
+        <button class="qtype-btn" onclick="setQType('daily',this)">DAILY</button>
+      </div>
+      <div id="quiz-game">
+        <div class="score-bar"><span>Q <span id="q-num">1</span>/10</span><span>SCORE <span class="score-val" id="q-score">0</span></span></div>
+        <div class="progress-track"><div class="progress-fill" id="q-prog" style="width:0%"></div></div>
+        <div class="question-korean" id="q-question">?</div>
+        <div class="question-hint" id="q-hint"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="feedback-msg" id="q-feedback"></div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">NEXT →</button>
+      </div>
+      <div class="quiz-complete" id="quiz-complete">
+        <div style="font-size:36px;margin-bottom:8px;" id="r-emoji">🎉</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:2px;">FINAL SCORE</div>
+        <div class="final-score" id="final-score">0/10</div>
+        <div id="r-msg" style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:9px;"></div>
+        <button class="restart-btn" onclick="startQuiz()">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMORY GAME -->
+<div id="game" class="section">
+  <div class="container">
+    <h2>MEMORY GAME 기억 게임</h2>
+    <div class="section-desc">Match each Korean word with its English translation. Find all 8 pairs!</div>
+    <div class="game-header">
+      <div style="display:flex;gap:9px;">
+        <div class="game-stat"><div class="game-stat-label">MOVES</div><div class="game-stat-val" id="moves-count">0</div></div>
+        <div class="game-stat"><div class="game-stat-label">MATCHES</div><div class="game-stat-val" id="matches-count">0/8</div></div>
+        <div class="game-stat"><div class="game-stat-label">TIME</div><div class="game-stat-val" id="game-timer">0:00</div></div>
+      </div>
+      <button class="start-game-btn" onclick="startMemoryGame()">NEW GAME</button>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div class="game-win-msg" id="game-win-msg">
+      <div style="font-size:40px;margin-bottom:5px;">🎉</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);">축하합니다! CONGRATULATIONS!</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:5px;" id="win-stats"></div>
+      <button class="start-game-btn" style="margin-top:16px;" onclick="startMemoryGame()">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO ID -->
+<div id="logos" class="section">
+  <div class="container">
+    <h2>LOGO ID 로고 식별</h2>
+    <div class="section-desc">See an emoji / image — pick the Korean word! Streak bonuses for consecutive correct answers!</div>
+    <div class="logo-game-box">
+      <div class="logo-score-row">
+        <div class="logo-stat"><div class="logo-stat-label">SCORE</div><div class="logo-stat-num" id="logo-score">0</div></div>
+        <div class="logo-stat"><div class="logo-stat-label">ROUND</div><div class="logo-stat-num" id="logo-round">1/29</div></div>
+        <div class="logo-stat"><div class="logo-stat-label">STREAK 🔥</div><div class="logo-stat-num" id="logo-streak">0</div></div>
+      </div>
+      <div class="logo-display">
+        <span class="logo-emoji" id="logo-emoji">🚗</span>
+        <div class="logo-category" id="logo-cat">CAR</div>
+        <div class="logo-hint">이것은 한국어로 무엇입니까?</div>
+        <div class="logo-english-q" id="logo-english">Car</div>
+      </div>
+      <div class="logo-options" id="logo-options"></div>
+      <div class="logo-feedback" id="logo-feedback"></div>
+      <button class="next-logo-btn" id="next-logo-btn" onclick="nextLogo()">NEXT →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-ko">한국어를 배워요! — Let's Learn Korean!</div>
+  <div>Practice every day for the best results · 매일 연습하세요</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── HANGUL DATA ───────────────────────────────────────────────
+const vowels=[
+  {char:'아',roman:'a',name:'a'},{char:'야',roman:'ya',name:'ya'},{char:'어',roman:'eo',name:'eo'},
+  {char:'여',roman:'yeo',name:'yeo'},{char:'오',roman:'o',name:'o'},{char:'요',roman:'yo',name:'yo'},
+  {char:'우',roman:'u',name:'u'},{char:'유',roman:'yu',name:'yu'},{char:'으',roman:'eu',name:'eu'},
+  {char:'이',roman:'i',name:'i'},{char:'애',roman:'ae',name:'ae'},{char:'에',roman:'e',name:'e'},
+  {char:'외',roman:'oe',name:'oe'},{char:'위',roman:'wi',name:'wi'},
+];
+const consonants=[
+  {char:'ㄱ',roman:'g/k',name:'giyeok'},{char:'ㄴ',roman:'n',name:'nieun'},{char:'ㄷ',roman:'d/t',name:'digeut'},
+  {char:'ㄹ',roman:'r/l',name:'rieul'},{char:'ㅁ',roman:'m',name:'mieum'},{char:'ㅂ',roman:'b/p',name:'bieup'},
+  {char:'ㅅ',roman:'s',name:'siot'},{char:'ㅇ',roman:'ng',name:'ieung'},{char:'ㅈ',roman:'j',name:'jieut'},
+  {char:'ㅊ',roman:'ch',name:'chieut'},{char:'ㅋ',roman:'k',name:'kieuk'},{char:'ㅌ',roman:'t',name:'tieut'},
+  {char:'ㅍ',roman:'p',name:'pieup'},{char:'ㅎ',roman:'h',name:'hieut'},
+];
+const phrases=[
+  {korean:'안녕하세요',roman:'Annyeonghaseyo',english:'Hello / How are you?'},
+  {korean:'감사합니다',roman:'Gamsahamnida',english:'Thank you'},
+  {korean:'죄송합니다',roman:'Joesonghamnida',english:'I\'m sorry'},
+  {korean:'괜찮아요',roman:'Gwaenchanayo',english:'It\'s okay / I\'m fine'},
+  {korean:'주세요',roman:'Juseyo',english:'Please give me'},
+  {korean:'얼마예요?',roman:'Eolmayeyo?',english:'How much is it?'},
+  {korean:'어디예요?',roman:'Eodiyeyo?',english:'Where is it?'},
+  {korean:'좋아요',roman:'Joayo',english:'Good / I like it'},
+  {korean:'모르겠어요',roman:'Moreugeseoyo',english:'I don\'t know'},
+  {korean:'한국어 배워요',roman:'Hangugeo baewoyo',english:'I\'m learning Korean'},
+  {korean:'이름이 뭐예요?',roman:'Ireumi mwoyeyo?',english:'What is your name?'},
+  {korean:'반갑습니다',roman:'Bangapseumnida',english:'Nice to meet you'},
+];
+const numbers=[
+  {char:'일',roman:'il',name:'1'},{char:'이',roman:'i',name:'2'},{char:'삼',roman:'sam',name:'3'},
+  {char:'사',roman:'sa',name:'4'},{char:'오',roman:'o',name:'5'},{char:'육',roman:'yuk',name:'6'},
+  {char:'칠',roman:'chil',name:'7'},{char:'팔',roman:'pal',name:'8'},{char:'구',roman:'gu',name:'9'},
+  {char:'십',roman:'sip',name:'10'},{char:'백',roman:'baek',name:'100'},{char:'천',roman:'cheon',name:'1,000'},
+];
+
+// ─── VOCABULARY LEVELS ────────────────────────────────────────
+const vocabLevels={
+  1:{name:'BEGINNER 초급',desc:'Essential everyday words — greetings, family, colors, days',color:'var(--green)',cls:'lv1',categories:[
+    {title:'👨‍👩‍👧 FAMILY 가족',words:[
+      {korean:'엄마',roman:'Eomma',english:'Mom'},{korean:'아빠',roman:'Appa',english:'Dad'},
+      {korean:'언니',roman:'Eonni',english:'Older sister (girl)'},{korean:'오빠',roman:'Oppa',english:'Older brother (girl)'},
+      {korean:'형',roman:'Hyeong',english:'Older brother (boy)'},{korean:'동생',roman:'Dongsaeng',english:'Younger sibling'},
+      {korean:'할머니',roman:'Halmeoni',english:'Grandmother'},{korean:'할아버지',roman:'Harabeoji',english:'Grandfather'},
+      {korean:'가족',roman:'Gajok',english:'Family'},{korean:'부모님',roman:'Bumonim',english:'Parents'},
+    ]},
+    {title:'🌈 COLORS 색깔',words:[
+      {korean:'빨간색',roman:'Ppalgansaek',english:'Red'},{korean:'파란색',roman:'Paransaek',english:'Blue'},
+      {korean:'노란색',roman:'Noransaek',english:'Yellow'},{korean:'초록색',roman:'Choroksaek',english:'Green'},
+      {korean:'흰색',roman:'Huinsaek',english:'White'},{korean:'검은색',roman:'Geomeunsaek',english:'Black'},
+      {korean:'분홍색',roman:'Bunhongsaek',english:'Pink'},{korean:'보라색',roman:'Borasaek',english:'Purple'},
+      {korean:'주황색',roman:'Juhwangsaek',english:'Orange'},{korean:'갈색',roman:'Galsaek',english:'Brown'},
+    ]},
+    {title:'☀️ DAYS 요일',words:[
+      {korean:'월요일',roman:'Woryoil',english:'Monday'},{korean:'화요일',roman:'Hwayoil',english:'Tuesday'},
+      {korean:'수요일',roman:'Suyoil',english:'Wednesday'},{korean:'목요일',roman:'Mogyoil',english:'Thursday'},
+      {korean:'금요일',roman:'Geumyoil',english:'Friday'},{korean:'토요일',roman:'Toyoil',english:'Saturday'},
+      {korean:'일요일',roman:'Iryoil',english:'Sunday'},{korean:'오늘',roman:'Oneul',english:'Today'},
+      {korean:'내일',roman:'Naeil',english:'Tomorrow'},{korean:'어제',roman:'Eoje',english:'Yesterday'},
+    ]},
+    {title:'🌤 GREETINGS 인사',words:[
+      {korean:'안녕',roman:'Annyeong',english:'Hi / Bye (casual)'},{korean:'네',roman:'Ne',english:'Yes'},
+      {korean:'아니요',roman:'Aniyo',english:'No'},{korean:'이름',roman:'Ireum',english:'Name'},
+      {korean:'나이',roman:'Nai',english:'Age'},{korean:'저',roman:'Jeo',english:'I / Me (formal)'},
+      {korean:'나',roman:'Na',english:'I / Me (casual)'},{korean:'우리',roman:'Uri',english:'We / Our'},
+    ]},
+  ]},
+  2:{name:'SCHOOL 학교',desc:'School & classroom items from the vocabulary image — stationery, places, and more',color:'var(--gold)',cls:'lv2',categories:[
+    {title:'✏️ SCHOOL ITEMS 학용품',words:[
+      {korean:'학교',roman:'Hakgyo',english:'School'},{korean:'연필',roman:'Yeonpil',english:'Pencil'},
+      {korean:'시계',roman:'Sigye',english:'Clock / Watch'},{korean:'창문',roman:'Changmun',english:'Window'},
+      {korean:'책상',roman:'Chaeksang',english:'Desk'},{korean:'가방',roman:'Gabang',english:'Bag'},
+      {korean:'안경',roman:'Angyeong',english:'Glasses'},{korean:'의자',roman:'Uija',english:'Chair'},
+      {korean:'교실',roman:'Gyosil',english:'Classroom'},{korean:'노트',roman:'Noteu',english:'Notebook'},
+      {korean:'신발',roman:'Sinbal',english:'Shoes'},{korean:'양말',roman:'Yangmal',english:'Socks'},
+      {korean:'흑판',roman:'Heukpan',english:'Blackboard'},{korean:'공책',roman:'Gongchaek',english:'Exercise book'},
+    ]},
+    {title:'🏢 PLACES & SERVICES 장소',words:[
+      {korean:'공원',roman:'Gongwon',english:'Park'},{korean:'병원',roman:'Byeongwon',english:'Hospital'},
+      {korean:'약국',roman:'Yakguk',english:'Pharmacy'},{korean:'시장',roman:'Sijang',english:'Market'},
+      {korean:'텍시',roman:'Taeksi',english:'Taxi'},{korean:'버스',roman:'Beoseu',english:'Bus'},
+      {korean:'경찰',roman:'Gyeongchal',english:'Police'},{korean:'번호',roman:'Beonho',english:'Number'},
+      {korean:'학생',roman:'Haksaeng',english:'Student'},{korean:'선생님',roman:'Seonsaengnim',english:'Teacher'},
+      {korean:'은행',roman:'Eunhaeng',english:'Bank'},{korean:'우체국',roman:'Ucheguk',english:'Post office'},
+    ]},
+    {title:'🌂 OBJECTS & MISC 물건',words:[
+      {korean:'우산',roman:'Usan',english:'Umbrella'},{korean:'그림',roman:'Geurim',english:'Picture / Drawing'},
+      {korean:'전화',roman:'Jeonhwa',english:'Phone'},{korean:'지하철',roman:'Jihacheol',english:'Subway'},
+      {korean:'지녀',roman:'Jinyeo',english:'Dinner'},{korean:'휴지',roman:'Hyuji',english:'Tissue'},
+      {korean:'시험',roman:'Siheom',english:'Test / Exam'},{korean:'바람',roman:'Baram',english:'Wind'},
+      {korean:'볼펜',roman:'Bolpen',english:'Ballpoint pen'},{korean:'지우개',roman:'Jiugae',english:'Eraser'},
+    ]},
+    {title:'🍚 FOOD 음식',words:[
+      {korean:'밥',roman:'Bap',english:'Rice / Meal'},{korean:'물',roman:'Mul',english:'Water'},
+      {korean:'빵',roman:'Ppang',english:'Bread'},{korean:'김치',roman:'Gimchi',english:'Kimchi'},
+      {korean:'불고기',roman:'Bulgogi',english:'Grilled beef'},{korean:'냉면',roman:'Naengmyeon',english:'Cold noodles'},
+      {korean:'떡볶이',roman:'Tteokbokki',english:'Spicy rice cakes'},{korean:'삼겹살',roman:'Samgyeopsal',english:'Pork belly'},
+      {korean:'라면',roman:'Ramyeon',english:'Instant noodles'},{korean:'김밥',roman:'Gimbap',english:'Korean rice rolls'},
+    ]},
+  ]},
+  3:{name:'DAILY LIFE 일상',desc:'Transportation, technology, nature — words you encounter every day',color:'var(--orange)',cls:'lv3',categories:[
+    {title:'🚗 TRANSPORT 교통',words:[
+      {korean:'자동차',roman:'Jadongcha',english:'Car'},{korean:'비행기',roman:'Bihaenggi',english:'Airplane'},
+      {korean:'기차',roman:'Gicha',english:'Train'},{korean:'자전거',roman:'Jajeongeo',english:'Bicycle'},
+      {korean:'오토바이',roman:'Otobai',english:'Motorcycle'},{korean:'배',roman:'Bae',english:'Ship / Boat'},
+      {korean:'트럭',roman:'Teureok',english:'Truck'},{korean:'택시',roman:'Taeksi',english:'Taxi'},
+    ]},
+    {title:'📱 TECHNOLOGY 기술',words:[
+      {korean:'스마트폰',roman:'Seumateupon',english:'Smartphone'},{korean:'노트북',roman:'Noteubuk',english:'Laptop'},
+      {korean:'컴퓨터',roman:'Keompyuteo',english:'Computer'},{korean:'텔레비전',roman:'Tellebijeon',english:'Television'},
+      {korean:'카메라',roman:'Kamera',english:'Camera'},{korean:'이어폰',roman:'Ieopon',english:'Earphones'},
+      {korean:'인터넷',roman:'Inteonet',english:'Internet'},{korean:'충전기',roman:'Chungjeongi',english:'Charger'},
+    ]},
+    {title:'🌿 NATURE 자연',words:[
+      {korean:'산',roman:'San',english:'Mountain'},{korean:'강',roman:'Gang',english:'River'},
+      {korean:'바다',roman:'Bada',english:'Sea'},{korean:'하늘',roman:'Haneul',english:'Sky'},
+      {korean:'구름',roman:'Gureum',english:'Cloud'},{korean:'비',roman:'Bi',english:'Rain'},
+      {korean:'눈',roman:'Nun',english:'Snow'},{korean:'꽃',roman:'Kkot',english:'Flower'},
+      {korean:'나무',roman:'Namu',english:'Tree'},{korean:'숲',roman:'Sup',english:'Forest'},
+    ]},
+    {title:'🐾 ANIMALS 동물',words:[
+      {korean:'고양이',roman:'Goyangi',english:'Cat'},{korean:'강아지',roman:'Gangaji',english:'Dog'},
+      {korean:'새',roman:'Sae',english:'Bird'},{korean:'물고기',roman:'Mulgogi',english:'Fish'},
+      {korean:'토끼',roman:'Tokki',english:'Rabbit'},{korean:'곰',roman:'Gom',english:'Bear'},
+      {korean:'사자',roman:'Saja',english:'Lion'},{korean:'코끼리',roman:'Kokkiri',english:'Elephant'},
+    ]},
+  ]},
+  4:{name:'ADVANCED 고급',desc:'Emotions, verbs, adjectives and useful expressions',color:'var(--red)',cls:'lv4',categories:[
+    {title:'💭 EMOTIONS 감정',words:[
+      {korean:'행복',roman:'Haengbok',english:'Happiness'},{korean:'슬픔',roman:'Seulpeum',english:'Sadness'},
+      {korean:'화',roman:'Hwa',english:'Anger'},{korean:'두려움',roman:'Duryeoum',english:'Fear'},
+      {korean:'사랑',roman:'Sarang',english:'Love'},{korean:'그리움',roman:'Geurioum',english:'Longing'},
+      {korean:'설렘',roman:'Seollem',english:'Excitement'},{korean:'외로움',roman:'Woeroum',english:'Loneliness'},
+      {korean:'지루함',roman:'Jiruhan',english:'Boredom'},{korean:'부끄러움',roman:'Bukkeureoum',english:'Embarrassment'},
+    ]},
+    {title:'🏃 VERBS 동사',words:[
+      {korean:'먹다',roman:'Meokda',english:'To eat'},{korean:'마시다',roman:'Masida',english:'To drink'},
+      {korean:'자다',roman:'Jada',english:'To sleep'},{korean:'공부하다',roman:'Gongbuhada',english:'To study'},
+      {korean:'일하다',roman:'Ilhada',english:'To work'},{korean:'달리다',roman:'Dallida',english:'To run'},
+      {korean:'읽다',roman:'Ikda',english:'To read'},{korean:'쓰다',roman:'Sseuda',english:'To write'},
+      {korean:'가르치다',roman:'Gareuchida',english:'To teach'},{korean:'배우다',roman:'Baeuda',english:'To learn'},
+    ]},
+    {title:'✨ ADJECTIVES 형용사',words:[
+      {korean:'아름답다',roman:'Areumdapda',english:'Beautiful'},{korean:'맛있다',roman:'Masitda',english:'Delicious'},
+      {korean:'크다',roman:'Keuda',english:'Big / Large'},{korean:'작다',roman:'Jakda',english:'Small'},
+      {korean:'빠르다',roman:'Ppareuda',english:'Fast'},{korean:'느리다',roman:'Neurida',english:'Slow'},
+      {korean:'어렵다',roman:'Eorypda',english:'Difficult'},{korean:'쉽다',roman:'Swipda',english:'Easy'},
+      {korean:'재미있다',roman:'Jaemiitda',english:'Interesting / Fun'},{korean:'무섭다',roman:'Museopda',english:'Scary'},
+    ]},
+    {title:'💬 EXPRESSIONS 표현',words:[
+      {korean:'아마도',roman:'Amado',english:'Maybe'},{korean:'물론',roman:'Mullon',english:'Of course'},
+      {korean:'사실',roman:'Sasil',english:'Actually'},{korean:'갑자기',roman:'Gapjagi',english:'Suddenly'},
+      {korean:'천천히',roman:'Cheoncheonhi',english:'Slowly'},{korean:'빨리',roman:'Ppalli',english:'Quickly'},
+      {korean:'다시',roman:'Dasi',english:'Again'},{korean:'함께',roman:'Hamkke',english:'Together'},
+    ]},
+  ]},
+  5:{name:'MASTER 마스터',desc:'Proverbs, formal speech, advanced grammar patterns',color:'var(--purple)',cls:'lv5',categories:[
+    {title:'📜 PROVERBS 속담',words:[
+      {korean:'아는 것이 힘',roman:'Aneun geosi him',english:'Knowledge is power'},
+      {korean:'시작이 반이다',roman:'Sijagi banida',english:'Starting is half the battle'},
+      {korean:'가는 말이 고와야',roman:'Ganeun mari gowaya',english:'Speak kindly to receive kindness'},
+      {korean:'백지장도 맞들면',roman:'Baekjichangdo matdeulmyeon',english:'Two heads are better than one'},
+      {korean:'호랑이도 제 말 하면',roman:'Horangido je mal hamyeon',english:'Speak of the devil'},
+    ]},
+    {title:'🏛️ FORMAL SPEECH 존댓말',words:[
+      {korean:'감사드립니다',roman:'Gamsadeurimnida',english:'I am grateful (very formal)'},
+      {korean:'실례합니다',roman:'Sillyehamnida',english:'Excuse me (formal)'},
+      {korean:'부탁드립니다',roman:'Butakdeurimnida',english:'I humbly request'},
+      {korean:'안녕히 계세요',roman:'Annyeonghi gyeseyo',english:'Goodbye (to the one staying)'},
+      {korean:'안녕히 가세요',roman:'Annyeonghi gaseyo',english:'Goodbye (to the one leaving)'},
+      {korean:'잘 부탁드립니다',roman:'Jal butakdeurimnida',english:'I look forward to working with you'},
+    ]},
+    {title:'🔤 GRAMMAR PATTERNS 문법',words:[
+      {korean:'때문에',roman:'Ttaemune',english:'Because of'},{korean:'에 비해',roman:'E bihae',english:'Compared to'},
+      {korean:'는 것 같다',roman:'Neun geot gatda',english:'It seems like'},{korean:'에도 불구하고',roman:'Edo bulguhago',english:'Despite'},
+      {korean:'는 반면에',roman:'Neun banmyeone',english:'On the other hand'},{korean:'기 때문에',roman:'Gi ttaemune',english:'Because (verb)'},
+      {korean:'ㄹ 수 있다',roman:'l su itda',english:'Can / Be able to'},{korean:'아도 되다',roman:'Ado doeda',english:'It\'s okay to'},
+    ]},
+  ]},
+};
+
+// ─── LOGO ITEMS ────────────────────────────────────────────────
+const logoItems=[
+  {emoji:'🚗',cat:'CAR',english:'Car',korean:'자동차',roman:'Jadongcha',wrong:['비행기','배','기차']},
+  {emoji:'🏎️',cat:'SPORTS CAR',english:'Sports Car',korean:'스포츠카',roman:'Seupocheucha',wrong:['버스','트럭','자전거']},
+  {emoji:'🚕',cat:'TAXI',english:'Taxi',korean:'택시',roman:'Taeksi',wrong:['버스','기차','비행기']},
+  {emoji:'🚌',cat:'BUS',english:'Bus',korean:'버스',roman:'Beoseu',wrong:['기차','택시','자동차']},
+  {emoji:'✈️',cat:'AIRPLANE',english:'Airplane',korean:'비행기',roman:'Bihaenggi',wrong:['배','기차','버스']},
+  {emoji:'🍎',cat:'FRUIT',english:'Apple',korean:'사과',roman:'Sagwa',wrong:['바나나','포도','딸기']},
+  {emoji:'🍌',cat:'FRUIT',english:'Banana',korean:'바나나',roman:'Banana',wrong:['사과','수박','오렌지']},
+  {emoji:'🍕',cat:'FOOD',english:'Pizza',korean:'피자',roman:'Pija',wrong:['햄버거','라면','김밥']},
+  {emoji:'📱',cat:'TECH',english:'Smartphone',korean:'스마트폰',roman:'Seumateupon',wrong:['컴퓨터','텔레비전','카메라']},
+  {emoji:'💻',cat:'TECH',english:'Laptop',korean:'노트북',roman:'Noteubuk',wrong:['스마트폰','카메라','라디오']},
+  {emoji:'🐱',cat:'ANIMAL',english:'Cat',korean:'고양이',roman:'Goyangi',wrong:['강아지','토끼','곰']},
+  {emoji:'🐶',cat:'ANIMAL',english:'Dog',korean:'강아지',roman:'Gangaji',wrong:['고양이','토끼','사자']},
+  {emoji:'🏡',cat:'PLACE',english:'House',korean:'집',roman:'Jip',wrong:['학교','병원','가게']},
+  {emoji:'🏫',cat:'PLACE',english:'School',korean:'학교',roman:'Hakgyo',wrong:['병원','집','은행']},
+  {emoji:'⚽',cat:'SPORT',english:'Soccer',korean:'축구',roman:'Chukgu',wrong:['야구','농구','테니스']},
+  {emoji:'🎂',cat:'FOOD',english:'Cake',korean:'케이크',roman:'Keikeu',wrong:['과자','아이스크림','초콜릿']},
+  {emoji:'🌸',cat:'NATURE',english:'Cherry Blossom',korean:'벚꽃',roman:'Beotkkot',wrong:['장미','튤립','해바라기']},
+  {emoji:'⛰️',cat:'NATURE',english:'Mountain',korean:'산',roman:'San',wrong:['강','바다','하늘']},
+  {emoji:'📚',cat:'SCHOOL',english:'Books',korean:'책',roman:'Chaek',wrong:['연필','공책','지우개']},
+  {emoji:'✏️',cat:'SCHOOL',english:'Pencil',korean:'연필',roman:'Yeonpil',wrong:['볼펜','지우개','자']},
+  {emoji:'🪑',cat:'SCHOOL',english:'Chair',korean:'의자',roman:'Uija',wrong:['책상','칠판','창문']},
+  {emoji:'🕐',cat:'SCHOOL',english:'Clock',korean:'시계',roman:'Sigye',wrong:['달력','온도계','저울']},
+  {emoji:'👟',cat:'CLOTHES',english:'Shoes',korean:'신발',roman:'Sinbal',wrong:['양말','가방','모자']},
+  {emoji:'🧦',cat:'CLOTHES',english:'Socks',korean:'양말',roman:'Yangmal',wrong:['신발','장갑','넥타이']},
+  {emoji:'🎒',cat:'SCHOOL',english:'Bag',korean:'가방',roman:'Gabang',wrong:['신발','지갑','모자']},
+  {emoji:'☂️',cat:'WEATHER',english:'Umbrella',korean:'우산',roman:'Usan',wrong:['장화','코트','장갑']},
+  {emoji:'🏥',cat:'PLACE',english:'Hospital',korean:'병원',roman:'Byeongwon',wrong:['학교','약국','시장']},
+  {emoji:'💊',cat:'PLACE',english:'Pharmacy',korean:'약국',roman:'Yakguk',wrong:['병원','시장','은행']},
+  {emoji:'🚓',cat:'SERVICE',english:'Police',korean:'경찰',roman:'Gyeongchal',wrong:['소방관','의사','선생님']},
+];
+
+// ─── BUILD QUIZ POOL ──────────────────────────────────────────
+const allVocabFlat=[];
+Object.values(vocabLevels).forEach(lv=>lv.categories.forEach(cat=>cat.words.forEach(w=>{if(w.korean.length<=8)allVocabFlat.push(w);})));
+const phraseFlat=phrases.map(p=>({korean:p.korean,roman:p.roman,english:p.english}));
+const schoolFlat=[];vocabLevels[2].categories.forEach(c=>c.words.forEach(w=>schoolFlat.push(w)));
+const dailyFlat=[];vocabLevels[3].categories.forEach(c=>c.words.forEach(w=>dailyFlat.push(w)));
+
+// Word of the day
+const wotdPool=allVocabFlat.filter(w=>w.korean.length<=4&&w.korean.length>=2);
+const WOTD=wotdPool[Math.floor(Math.random()*wotdPool.length)];
+document.getElementById('wotd-ko').textContent=WOTD.korean;
+document.getElementById('wotd-ro').textContent=WOTD.roman;
+document.getElementById('wotd-en').textContent=WOTD.english;
+
+// ─── NAVIGATION ───────────────────────────────────────────────
+const navIds=['home','learn','vocab','quiz','game','logos'];
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx=navIds.indexOf(id);
+  if(idx>=0) document.querySelectorAll('nav button')[idx].classList.add('active');
+  if(id==='learn') renderLearn();
+  if(id==='vocab') renderVocab(currentLevel);
+  if(id==='game') startMemoryGame();
+  if(id==='quiz') startQuiz();
+  if(id==='logos') startLogoGame();
+}
+
+// ─── HANGUL ───────────────────────────────────────────────────
+function renderLearn(){
+  renderHGrid('tab-vowels',vowels);
+  renderHGrid('tab-consonants',consonants);
+  renderHGrid('tab-numbers',numbers);
+  document.getElementById('tab-phrases').innerHTML=phrases.map(p=>`
+    <div class="phrase-card" onclick="speak('${esc(p.korean)}')">
+      <div class="phrase-korean">${p.korean}</div>
+      <div class="phrase-roman">${p.roman}</div>
+      <div class="phrase-english">${p.english}</div>
+    </div>`).join('');
+}
+function renderHGrid(id,items){
+  document.getElementById(id).innerHTML=items.map(it=>`
+    <div class="hangul-card" onclick="speak('${esc(it.char)}')">
+      <div class="hangul-char">${it.char}</div>
+      <div class="hangul-roman">${it.roman}</div>
+      <div class="hangul-name">${it.name||''}</div>
+      <button class="play-btn" onclick="event.stopPropagation();speak('${esc(it.char)}')">▶ PLAY</button>
+    </div>`).join('');
+}
+function showTab(tab,btn){
+  document.querySelectorAll('[id^="tab-"]').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('tab-'+tab);
+  el.style.display=(tab==='phrases')?'grid':'grid';
+  if(btn) btn.classList.add('active');
+}
+
+// ─── VOCAB LEVELS ─────────────────────────────────────────────
+let currentLevel=1;
+function showLevel(n,btn){
+  currentLevel=n;
+  document.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderVocab(n);
+}
+function renderVocab(n){
+  const lv=vocabLevels[n];
+  const prog=document.getElementById('vocab-prog');
+  prog.className=`level-progress-fill lv${n}`;
+  prog.style.width=(n/5*100)+'%';
+  let total=0;lv.categories.forEach(c=>total+=c.words.length);
+  document.getElementById('level-hdr').innerHTML=`
+    <div style="color:${lv.color}"><div class="lh-num" style="color:${lv.color}">LV${n}</div></div>
+    <div><div class="lh-name" style="color:${lv.color}">${lv.name}</div><div class="lh-desc">${lv.desc}</div></div>
+    <div class="lh-count"><span>${total}</span> WORDS</div>`;
+  document.getElementById('vocab-content').innerHTML=lv.categories.map(cat=>`
+    <div class="vocab-cat-title">${cat.title}</div>
+    <div class="vocab-grid">
+      ${cat.words.map(w=>`
+        <div class="vocab-card lv${n}" onclick="speak('${esc(w.korean)}')">
+          <div class="vocab-ko">${w.korean}</div>
+          <div class="vocab-ro">${w.roman}</div>
+          <div class="vocab-en">${w.english}</div>
+          <button class="vocab-play" onclick="event.stopPropagation();speak('${esc(w.korean)}')">▶ HEAR IT</button>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ─── QUIZ ─────────────────────────────────────────────────────
+let qType='ko2en',qItems=[],qIdx=0,qScore=0,qAnswered=false;
+function setQType(t,btn){qType=t;document.querySelectorAll('.qtype-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');startQuiz();}
+function startQuiz(){
+  qIdx=0;qScore=0;qAnswered=false;
+  document.getElementById('quiz-complete').style.display='none';
+  document.getElementById('quiz-game').style.display='block';
+  let pool=qType==='phrases'?phraseFlat:qType==='school'?schoolFlat:qType==='daily'?dailyFlat:allVocabFlat;
+  qItems=shuffle([...pool]).slice(0,10);
+  document.getElementById('q-score').textContent=0;
+  document.getElementById('q-feedback').textContent='';
+  document.getElementById('q-feedback').className='feedback-msg';
+  document.getElementById('next-btn').style.display='none';
+  loadQ();
+}
+function loadQ(){
+  const q=qItems[qIdx];
+  document.getElementById('q-num').textContent=qIdx+1;
+  document.getElementById('q-prog').style.width=(qIdx/10*100)+'%';
+  document.getElementById('q-feedback').textContent='';
+  document.getElementById('next-btn').style.display='none';
+  qAnswered=false;
+  let pool=qType==='phrases'?phraseFlat:qType==='school'?schoolFlat:qType==='daily'?dailyFlat:allVocabFlat;
+  let qText,hint,correct,wrongPool;
+  if(qType==='en2ko'){
+    qText=q.english;hint='';correct=q.korean;wrongPool=pool.filter(i=>i.korean!==q.korean).map(i=>i.korean);
+  } else {
+    qText=q.korean;hint=q.roman||'';correct=q.english;wrongPool=pool.filter(i=>i.english!==q.english).map(i=>i.english);
+  }
+  document.getElementById('q-question').textContent=qText;
+  document.getElementById('q-hint').textContent=hint?`[${hint}]`:'';
+  const opts=shuffle([correct,...shuffle(wrongPool).slice(0,3)]);
+  document.getElementById('q-options').innerHTML=opts.map(o=>`
+    <button class="option-btn" onclick="answerQ('${esc(o)}','${esc(correct)}',this)">${o}</button>`).join('');
+}
+function answerQ(chosen,correct,btn){
+  if(qAnswered) return;
+  qAnswered=true;
+  const fb=document.getElementById('q-feedback');
+  document.querySelectorAll('.option-btn').forEach(b=>{b.disabled=true;if(b.textContent.trim()===correct)b.classList.add('correct');});
+  if(chosen===correct){
+    qScore++;document.getElementById('q-score').textContent=qScore;btn.classList.add('correct');
+    fb.textContent='✓ 맞아요! Correct!';fb.className='feedback-msg correct';
+    speak(qItems[qIdx].korean);
+  } else {
+    btn.classList.add('wrong');fb.textContent=`✗ 틀렸어요! Answer: ${correct}`;fb.className='feedback-msg wrong';
+  }
+  document.getElementById('next-btn').style.display='inline-block';
+}
+function nextQuestion(){
+  qIdx++;
+  if(qIdx>=10){
+    document.getElementById('quiz-game').style.display='none';
+    document.getElementById('quiz-complete').style.display='block';
+    document.getElementById('final-score').textContent=`${qScore}/10`;
+    const msgs=[[10,'🏆','완벽해요! Perfect!'],[8,'🎉','훌륭해요! Excellent!'],[6,'👍','잘했어요! Good!'],[4,'📚','Keep going!'],[0,'💪','Try again!']];
+    for(const[m,e,t] of msgs){if(qScore>=m){document.getElementById('r-emoji').textContent=e;document.getElementById('r-msg').textContent=t;break;}}
+  } else loadQ();
+}
+
+// ─── MEMORY GAME ──────────────────────────────────────────────
+const memPairs=[
+  {korean:'사랑',english:'Love'},{korean:'물',english:'Water'},{korean:'하늘',english:'Sky'},
+  {korean:'별',english:'Star'},{korean:'달',english:'Moon'},{korean:'꿈',english:'Dream'},
+  {korean:'친구',english:'Friend'},{korean:'행복',english:'Happiness'},
+];
+let memCards=[],memFlipped=[],memMatches=0,memMoves=0,memTimer=null,memSec=0,memLocked=false;
+function startMemoryGame(){
+  clearInterval(memTimer);memMatches=0;memMoves=0;memSec=0;memFlipped=[];memLocked=false;
+  document.getElementById('moves-count').textContent=0;
+  document.getElementById('matches-count').textContent='0/8';
+  document.getElementById('game-timer').textContent='0:00';
+  document.getElementById('game-win-msg').classList.remove('show');
+  memCards=shuffle([
+    ...memPairs.map((p,i)=>({text:p.korean,matchId:i})),
+    ...memPairs.map((p,i)=>({text:p.english,matchId:i}))
+  ]);
+  document.getElementById('memory-grid').innerHTML=memCards.map((c,idx)=>`
+    <div class="mem-card" id="mc-${idx}" onclick="flipMemCard(${idx})">
+      <div class="mem-card-inner">
+        <div class="mem-card-front">🇰🇷</div>
+        <div class="mem-card-back"><div class="mem-korean">${c.text}</div></div>
+      </div>
+    </div>`).join('');
+  memTimer=setInterval(()=>{memSec++;const m=Math.floor(memSec/60),s=memSec%60;document.getElementById('game-timer').textContent=`${m}:${s.toString().padStart(2,'0')}`;},1000);
+}
+function flipMemCard(idx){
+  if(memLocked) return;
+  const el=document.getElementById(`mc-${idx}`);
+  if(!el||el.classList.contains('flipped')||el.classList.contains('matched')) return;
+  el.classList.add('flipped');memFlipped.push(idx);
+  if(memFlipped.length===2){memMoves++;document.getElementById('moves-count').textContent=memMoves;memLocked=true;setTimeout(checkMemMatch,800);}
+}
+function checkMemMatch(){
+  const[a,b]=memFlipped;
+  if(memCards[a].matchId===memCards[b].matchId){
+    document.getElementById(`mc-${a}`).classList.add('matched');
+    document.getElementById(`mc-${b}`).classList.add('matched');
+    memMatches++;
+    document.getElementById('matches-count').textContent=`${memMatches}/8`;
+    speak(memPairs[memCards[a].matchId].korean);
+    if(memMatches===8){clearInterval(memTimer);setTimeout(()=>{document.getElementById('win-stats').textContent=`⏱ ${document.getElementById('game-timer').textContent} · 🎯 ${memMoves} moves`;document.getElementById('game-win-msg').classList.add('show');},500);}
+  } else {
+    document.getElementById(`mc-${a}`).classList.remove('flipped');
+    document.getElementById(`mc-${b}`).classList.remove('flipped');
+  }
+  memFlipped=[];memLocked=false;
+}
+
+// ─── LOGO GAME ────────────────────────────────────────────────
+let logoQ=[],logoIdx=0,logoScore=0,logoStreak=0,logoAns=false;
+function startLogoGame(){logoQ=shuffle([...logoItems]);logoIdx=0;logoScore=0;logoStreak=0;logoAns=false;updateLogoStats();loadLogo();}
+function loadLogo(){
+  if(logoIdx>=logoQ.length){logoIdx=0;logoQ=shuffle([...logoItems]);}
+  const item=logoQ[logoIdx];
+  document.getElementById('logo-emoji').textContent=item.emoji;
+  document.getElementById('logo-cat').textContent=item.cat;
+  document.getElementById('logo-english').textContent=item.english;
+  document.getElementById('logo-feedback').textContent='';
+  document.getElementById('logo-feedback').style.color='';
+  document.getElementById('next-logo-btn').style.display='none';
+  logoAns=false;
+  const opts=shuffle([{ko:item.korean,ro:item.roman},...item.wrong.map(w=>{
+    const f=logoItems.find(li=>li.korean===w)||allVocabFlat.find(v=>v.korean===w)||{roman:w};
+    return{ko:w,ro:f.roman||w};
+  })]);
+  document.getElementById('logo-options').innerHTML=opts.map(o=>`
+    <div class="logo-option" onclick="answerLogo('${esc(o.ko)}','${esc(item.korean)}',this)">
+      <div class="ko">${o.ko}</div><div class="ro">${o.ro}</div>
+    </div>`).join('');
+  updateLogoStats();
+}
+function answerLogo(chosen,correct,el){
+  if(logoAns) return;
+  logoAns=true;
+  const fb=document.getElementById('logo-feedback');
+  document.querySelectorAll('.logo-option').forEach(o=>{o.style.pointerEvents='none';if(o.querySelector('.ko').textContent===correct)o.classList.add('correct');});
+  if(chosen===correct){
+    const pts=1+Math.floor(logoStreak/3);logoScore+=pts;logoStreak++;
+    el.classList.add('correct');
+    fb.textContent=`✓ 맞아요! +${pts} pt${logoStreak>1?' 🔥×'+logoStreak:''}`;
+    fb.style.color='var(--green)';
+    speak(correct);
+  } else {
+    el.classList.add('wrong');logoStreak=0;
+    fb.textContent=`✗ 틀렸어요! Was: ${correct} (${logoQ[logoIdx].roman})`;
+    fb.style.color='var(--red)';
+  }
+  updateLogoStats();
+  document.getElementById('next-logo-btn').style.display='block';
+}
+function nextLogo(){logoIdx++;loadLogo();}
+function updateLogoStats(){
+  document.getElementById('logo-score').textContent=logoScore;
+  document.getElementById('logo-round').textContent=`${Math.min(logoIdx+1,logoItems.length)}/${logoItems.length}`;
+  document.getElementById('logo-streak').textContent=logoStreak;
+}
+
+// ─── UTILS ────────────────────────────────────────────────────
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function speak(t){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;
+  window.speechSynthesis.speak(u);showToast(t);
+}
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800);}
+
+// ─── INIT ─────────────────────────────────────────────────────
+renderLearn();
+renderVocab(1);
+</script>
+</body>
+</html>
